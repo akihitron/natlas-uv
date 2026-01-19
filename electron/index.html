@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+    <title>PMX Atlas UV Remapper</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>PMX Atlas UV Remapper</h1>
+        </header>
+
+        <main>
+            <div class="drop-zone" id="drop-zone">
+                <div class="drop-zone-content">
+                    <div class="drop-icon">📁</div>
+                    <div class="drop-label">Drop files here</div>
+                    <div class="drop-hint">or click to select</div>
+                </div>
+            </div>
+
+            <div class="file-list">
+                <div class="file-item" id="pmx-item">
+                    <span class="file-icon">📦</span>
+                    <span class="file-type">PMX</span>
+                    <span class="file-name" id="pmx-name">Not selected</span>
+                    <button class="file-clear" id="pmx-clear" style="display:none">✕</button>
+                </div>
+                <div class="file-item" id="texture-item">
+                    <span class="file-icon">🖼️</span>
+                    <span class="file-type">Texture</span>
+                    <span class="file-name" id="texture-name">Not selected</span>
+                    <button class="file-clear" id="texture-clear" style="display:none">✕</button>
+                </div>
+                <div class="file-item" id="json-item">
+                    <span class="file-icon">📄</span>
+                    <span class="file-type">JSON</span>
+                    <span class="file-name" id="json-name">Not selected</span>
+                    <button class="file-clear" id="json-clear" style="display:none">✕</button>
+                </div>
+            </div>
+
+            <button id="process-btn" class="process-btn" disabled>
+                <span class="btn-text">Process</span>
+                <span class="btn-loading" style="display: none;">Processing...</span>
+            </button>
+
+            <div id="result" class="result" style="display: none;">
+                <h2>Result</h2>
+                <div class="result-content">
+                    <div class="result-row">
+                        <span class="result-label">Model:</span>
+                        <span id="result-model" class="result-value"></span>
+                    </div>
+                    <div class="result-row">
+                        <span class="result-label">Vertices:</span>
+                        <span id="result-vertices" class="result-value"></span>
+                    </div>
+                    <div class="result-row">
+                        <span class="result-label">Faces:</span>
+                        <span id="result-faces" class="result-value"></span>
+                    </div>
+                    <div class="result-row">
+                        <span class="result-label">Remapped:</span>
+                        <span id="result-remapped" class="result-value"></span>
+                    </div>
+                    <div class="result-row">
+                        <span class="result-label">Transformed:</span>
+                        <span id="result-transformed" class="result-value"></span>
+                    </div>
+                    <div class="result-row">
+                        <span class="result-label">Output:</span>
+                        <span id="result-output" class="result-value output-path"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="error" class="error" style="display: none;">
+                <h2>Error</h2>
+                <p id="error-message"></p>
+            </div>
+        </main>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>
